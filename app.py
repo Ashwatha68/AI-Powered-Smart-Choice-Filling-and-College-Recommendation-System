@@ -3,7 +3,10 @@ import requests, os, sys
 
 app = Flask(__name__)
 
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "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")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
+
+if not OPENROUTER_API_KEY:
+    raise ValueError("OPENROUTER_API_KEY is not set")
 OPENROUTER_URL     = "https://openrouter.ai/api/v1/chat/completions"
 
 # ── System prompts ────────────────────────────────────────────────────────────
